@@ -1,0 +1,540 @@
+/* ESTILIZAÇAO GERAL */
+
+html, body {
+      height: auto;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: #FFF8F0;
+      overflow-x: hidden;
+    }
+
+    .body-principal {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* HEADER */
+
+    .header-principal {
+      position: relative;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      height: 9vh;
+      padding: 0 20px;
+      background-color: #FF7043;
+      z-index: 200;
+      box-shadow: 0 8px 12px rgba(0,0,0,0.15); 
+    }
+
+   #logo {
+        position: absolute;
+        left: 50.4%;
+        transform: translateX(-50%);
+        width: 210px;
+        height: 85px;
+        cursor: pointer;
+    }
+
+    .bar {
+        position: absolute;
+        right: 5.5%;
+        width: 50px;
+        height: 40px;
+        cursor: pointer;
+        background: none;
+        border: none;
+        outline: none;
+    }
+
+    .bar span {
+        position: absolute;
+        width: 45px;
+        height: 7px;
+        background: #FFF8F0;
+        border-radius: 100px;
+        left: 0;
+        transition: 0.3s ease;
+    }
+
+    .bar span.top {
+        top: 0;
+    }
+
+    .bar span.middle {
+        top: 17px;
+    }
+
+    .bar span.bottom {
+        bottom: 0;
+    }
+
+        /* Ativo */
+    .bar.active span.top {
+        transform: rotate(45deg);
+        transform-origin: top left;
+        width: 48px;
+        left: 5px;
+    }
+
+    .bar.active span.middle {
+        transform: translateX(-20px);
+        opacity: 0;
+    }
+
+    .bar.active span.bottom {
+        transform: rotate(-45deg);
+        transform-origin: top left;
+        width: 48px;
+        bottom: -1px;
+        box-shadow: 0 0 1px black;
+    }
+
+    /* CONTEUDO PRINCIPAL */
+
+    .conteudo-principal-receita{
+        position: relative;
+        left: 0.9%;
+        flex-direction: column;
+        align-items: center;
+        display: flex;
+        margin-top: 6vh; /* vh pois o margin nao da certo pois o header esta com position fixed*/
+        margin-bottom: 6vh;
+        width: 45%;
+        height: auto;
+        border-radius: 15px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        
+    }
+
+    .conteudo-principal-receita h1{
+        font-size: 38px;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    .title-receita-div {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 90%;
+    }
+
+    .formReceita{
+        flex-direction: column;
+        align-items: center;
+        display: flex;
+        width: 100%;
+        gap: 40px;
+    }
+
+    .label-div{
+        display: flex;
+        width: 100%;
+        align-items: flex-start; /* label à esquerda */
+    }
+
+    .label-input {
+        margin-bottom: 10px;
+    }
+
+    .title-input {
+        width: 96%;
+        padding: 12px 15px;
+        border: 1px solid #DDD;
+        border-radius: 6px;
+        font-size: 1em;
+        transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .title-input:focus {
+        color: #3da35d;
+        outline: none;
+        border-color: #3da35d;
+        box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.2);
+    }
+    .title-input:hover {
+        color: #3da35d;
+        outline: none;
+        border-color: #3da35d;
+        box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.2);
+    }
+
+    .title-receita-div:has(#title-input:focus) .label-input {
+        color: #3da35d;
+    }
+
+    #preview {
+        width: 100%;
+        height: 250px;
+        background-color: white;
+        border-radius: 10px;
+        border: 1px solid #DDD;
+        color: #757575;
+        font-size: 1em;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        background-size: cover;
+        background-position: center;
+        transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    #preview:hover{
+        border: 1px solid #3da35d;
+        box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.2);
+    }
+
+    #fileInput {
+        display: none;
+    }
+
+    .title-receita-div-2{
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 20px;
+        width: 100%;
+        height: 110px;
+    }
+
+    .textarea{
+        resize: none;
+        width: 96%;
+        height: 40%;
+        padding: 12px 15px;
+        border: 1px solid #DDD;
+        border-radius: 6px;
+        font-size: 1em;
+        font-family: 'Roboto', sans-serif;
+        transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    
+    .textarea:focus{
+        outline: none;
+        border-color: #3da35d;
+        box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.2);
+    }
+
+    .textarea:hover{
+        outline: none;
+        border-color: #3da35d;
+        box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.2);
+    }
+
+    .title-receita-div:has(.textarea:focus) .label-input {
+        color: #3da35d;
+    }
+
+
+    .conteudo-principal-receita h2{
+        font-family: 'Poppins', sans-serif;
+    }
+  
+    
+
+.custom-dropdown-container {
+    width: 100%;
+    max-width: 300px; /* Largura do dropdown */
+    height: 200px;
+}
+
+.custom-dropdown {
+    position: relative;
+    width: 100%;
+    background-color: #3da35d; /* Verde similar ao original */
+    border-radius: 8px;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transition: box-shadow 0.3s ease;
+}
+
+.custom-dropdown:hover {
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}
+
+.dropdown-selected {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    border-radius: 8px 8px 0 0; /* Arredondar cantos superiores se opções estiverem abertas */
+    transition: background-color 0.2s ease;
+}
+
+#selectedValue {
+    font-weight: 500;
+}
+
+.dropdown-caret {
+    width: 20px;
+    height: 20px;
+    transition: transform 0.3s ease-in-out;
+    color: white; /* Cor do caret */
+}
+
+.custom-dropdown.open .dropdown-caret {
+    transform: rotate(180deg);
+}
+
+.dropdown-options {
+    position: relative; /* ou remova a propriedade */
+    width: 100%;
+    z-index: auto; /* garante que não sobreponha */
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    position: absolute;
+    top: calc(100% + 2px); /* Ligeiro espaço entre selecionado e opções */
+    left: 0;
+    right: 0;
+    background-color: #3da35d; /* Mesmo verde */
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;
+    transition: max-height 0.3s ease-in-out, opacity 0.3s ease-in-out, visibility 0s 0.3s;
+    z-index: 10;
+}
+
+.custom-dropdown.open .dropdown-options {
+    max-height: 250px; /* Altura máxima para as opções */
+    opacity: 1;
+    visibility: visible;
+    transition: max-height 0.35s ease-in-out, opacity 0.35s ease-in-out, visibility 0s 0s;
+}
+
+.dropdown-options li {
+    padding: 12px 16px;
+    border-top: 1px solid white; /* Linha separadora sutil */
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.dropdown-options li:first-child {
+    border-top: none;
+}
+
+.dropdown-options li:hover,
+.dropdown-options li:focus {
+    background-color: #40ad62; /* Verde mais claro no hover/focus */
+    color: #f0f0f0;
+    outline: none;
+}
+
+.dropdown-options li.selected {
+    background-color: #2e884a; /* Verde mais escuro para item selecionado */
+    font-weight: 500;
+}
+
+
+    .instruçoes {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        width: 65%;
+        margin-top: -20px;
+        padding: 10px;
+        gap: 20px;
+        box-sizing: border-box;
+    }
+
+    /* Áreas de input dos ingredientes */
+    .ingredient-input-area-1, .ingredient-input-area-2 {
+        display: flex;
+        margin-bottom: 25px;
+        gap: 10px;
+    }
+
+    /* Inputs de texto para novos ingredientes */
+    #new-ingredient-text-1, #new-ingredient-text-2 {
+        flex-grow: 1;
+        padding: 12px 15px;
+        border: 1px solid #DDD;
+        border-radius: 6px;
+        font-size: 1em;
+        transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    /* Foco nos inputs */
+    #new-ingredient-text-1:focus, #new-ingredient-text-2:focus {
+        outline: none;
+        border-color: #3da35d;
+        box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.2);
+    }
+
+    /* Botões adicionar ingredientes */
+    #add-ingredient-btn-1, #add-ingredient-btn-2 {
+        padding: 12px 20px;
+        background-color: #3da35d;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-family: 'Roboto', sans-serif;
+        font-size: 1em;
+        transition: background-color 0.3s ease;
+    }
+
+    /* Hover dos botões */
+    #add-ingredient-btn-1:hover, #add-ingredient-btn-2:hover {
+        background-color: #3da35d;
+    }
+
+    /* Listas de ingredientes */
+    #ingredient-list-1, #ingredient-list-2 {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    /* Itens das listas */
+    #ingredient-list-1 li, #ingredient-list-2 li {
+        display: flex;
+        align-items: center;
+        padding: 12px 5px;
+        border-bottom: 1px solid #EEE;
+        transition: background-color 0.2s ease;
+        word-break: break-word;
+    }
+
+    /* Último item da lista sem borda inferior */
+    #ingredient-list-1 li:last-child, #ingredient-list-2 li:last-child {
+        border-bottom: none;
+    }
+
+    /* Hover nos itens */
+    #ingredient-list-1 li:hover, #ingredient-list-2 li:hover {
+        cursor: pointer;
+        border-radius: 5px;
+    }
+
+    /* Texto dos ingredientes */
+    .ingredient-text {
+        flex-grow: 1;
+        cursor: pointer;
+        font-size: 1.05em;
+        transition: color 0.3s ease, text-decoration 0.3s ease;
+    }
+
+    /* Botão de deletar ingredientes */
+    .delete-ingredient-btn{
+        width: 10%;
+        height: 100%;
+        background: none;
+        border: none;
+        color: red;
+        cursor: pointer;
+        font-size: 1.4em;
+        padding: 5px 5px;
+        border-radius: 5px;
+        transition: color 0.3s ease, background-color 0.3s ease;
+    }
+
+    /* Hover botão deletar */
+    .delete-ingredient-btn:hover{
+        background-color: #ffdede;
+    }
+
+    /* Mensagem quando a lista está vazia */
+    .empty-list-message {
+        text-align: center;
+        padding: 20px;
+    }
+
+    .traço{
+        margin-top: -55px;
+        width: 80%;
+        height: 3px;
+        background-color: #3da35d;
+    }
+
+    .button-adicionar{
+        font-size: 17px;
+        margin-top: 3vh;
+        margin-bottom: 3vh;
+        width: 200px;
+        height: 40px;
+        color: #FFF8F0;
+        background-color: #3da35d;
+        font-family: 'Roboto', sans-serif;
+        border-radius: 10px;
+        border: none;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+
+    .button-adicionar:hover{
+        transform: scale(1.05);
+    }
+
+    .button-adicionar:active{
+        transform: scale(1);
+    }
+
+    /* FIM DO CONTEUDO PRINCIPAL */
+
+    /* FOOTER */
+
+    .footer-principal {
+      display: flex;
+      border-top-left-radius: 6px;
+      border-top-right-radius: 6px;
+      position: relative;
+      bottom: 0;
+      left: 0.9%;
+      width: 45.5%;
+      height: 7%;
+      background-color: #FF7043;
+      justify-content: space-between;
+      box-shadow: 0 8px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .footer-conteudo{
+        position: relative;
+        width: 95%;
+        height: 100%;
+        display: flex;
+        justify-content: space-between;
+        left: 50%;
+        transform: translate(-50%);
+    }
+
+    .div-p{
+        width: 30%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center; /* Alinha horizontalmente */
+        align-items: center;     /* Alinha verticalmente */
+    }
+
+    .p-footer{
+        color: #FFF8F0;
+        font-weight: bold;
+    }
+
+    .p2-footer{
+        color: #ffab92;
+        margin-top: -10px;
+        cursor: pointer;
+        transition: color 0.3s ease
+    }
+
+    .p2-footer:hover{
+      color: #FFF8F0;
+    }
+
+    .div-traço{
+        margin-top: 15px;
+        height: 60%;
+        border-radius: 5px;
+        width: 2px;
+        background-color: #FFF8F0;
+    }

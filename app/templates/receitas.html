@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+    <!-- LINKS  -->
+    <head>
+        <title>Cozinha inteligente</title>
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Dancing+Script&display=swap" rel="stylesheet" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+        <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+        <link rel="stylesheet" href="{{ url_for('static', filename='CSS/receitas.css') }}">
+        <link rel="stylesheet" href="{{ url_for('static', filename='CSS/global.css') }}">
+    </head>
+    <!-- FIM DOS LINKS -->
+    
+    <body class="body-principal">
+    
+        <!-- HEADER -->
+        <header class="header-principal">
+    
+           <img src="{{ url_for('static', filename='assets/Logo.png') }}" alt="Logo" id="logo" onclick="window.location.href='{{ url_for('index_html') }}'">
+
+            <button class="bar" aria-label="Menu Toggle" id="informaçoes"> 
+                <span class="top"></span>
+                <span class="middle"></span>
+                <span class="bottom"></span>
+            </button>
+    
+        </header>
+        <!-- FIM DA HEADER -->
+    
+        <!-- SIDE BAR -->
+        <div class="sidebar" id="side-bar">
+            <div class="div-sidebar">
+                <div class="div-usuario">
+                <button class="usuario"> 
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="#FFF8F0" viewBox="0 0 24 24">
+                    <path d="M12 12c2.7 0 5-2.3 5-5s-2.3-5-5-5-5 2.3-5 5 2.3 5 5 5zm0 2c-3.3 0-10 1.7-10 5v3h20v-3c0-3.3-6.7-5-10-5z"/>
+                    </svg>
+                </button>
+                <p class="p-usuario">Usuário</p>
+                </div>
+                <button class="button-sidebar" onclick="window.location.href='{{ url_for('index_html') }}'"> Início </button>
+                <button class="button-sidebar"> Configurações </button>
+                <button class="button-sidebar" onclick="window.location.href='{{ url_for('adicionar_produto') }}'"> Adicionar receita</button>
+                
+                <p class="sair"> 
+                <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#FFF8F0" margin-top="20px" id="sair-icon">
+                    <path d="M200-120q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h280v80H200v560h280v80H200Zm440-160-55-58 102-102H360v-80h327L585-622l55-58 200 200-200 200Z"/>
+                </svg>   sair 
+                </p>
+            </div> 
+        </div>
+        <!-- COLOCAR OS BUTTONS DENTRO DE UM IFRAME -->
+    
+        <div class="conteudo-principal-receita">
+    
+            <!-- TITLE DA COMIDA -->
+            <h1>{{ receita[1] }}</h1>
+    
+            <!-- CLASSIFICAÇAO DA COMIDA (ESTRELAS) -->
+            <div class="estrela-descriçao">
+                <img src="{{ url_for('static', filename='assets/4_estrelas.png')}}" alt="Descrição">
+                <p> <span> 4.0 </span> / 5 (498 avaliações)</p>
+            </div>
+    
+            <!-- VIDEO RELACIONADO A COMIDA -->
+            <div class="video-container" onclick="window.location.href='#'">
+                <img src="{{ url_for('imagem_receita', id=receita[0]) }}" class="receita" alt="Imagem da Receita">
+                <div class="overlay">
+                    <i class='bx  bx-play bx-rotate-90 bx-flip-vertical'></i> 
+                </div>
+            </div>
+    
+                <!-- fazer uma tela de dificuldade, tempo e custo -->
+    
+            <!-- SUBTITULO (INGREDIENTES) -->
+            <h2> Ingredientes :</h2>
+    
+            <div class="traço"></div>
+
+            <div class="instruçoes">
+                {% for item in ingredientes %}
+                
+                <div class="instruçoes-p">
+                    <ul><li>{{ item }}</li></ul>
+                </div>
+
+                {% endfor %}
+            </div>
+    
+            <!-- SUBTITULO (COMO FAZER) -->
+            <h2> Como fazer :</h2>
+    
+            <div class="traço"></div>
+
+            <div class="instruçoes">
+
+                {% for passo in como_fazer %}
+                <div class="instruçoes-p">
+                    <ol start="{{ loop.index }}"><li>{{ passo }}</li></ol>
+                </div>
+                {% endfor %}
+
+            </div>
+
+            <div class="traço2"></div>
+
+            <div class="secao-avaliacao">
+                <h2 class="h2-avaliaçao">Avaliação :</h2>
+                <div class="container-estrelas">
+                    <i class="fa-regular fa-star" data-valor="1"></i>
+                    <i class="fa-regular fa-star" data-valor="2"></i>
+                    <i class="fa-regular fa-star" data-valor="3"></i>
+                    <i class="fa-regular fa-star" data-valor="4"></i>
+                    <i class="fa-regular fa-star" data-valor="5"></i>
+                </div>
+                <p id="texto-avaliacao">
+                    <span class="valor-avaliacao">0.0</span> / 5
+                </p>
+            </div>
+    
+        </div>
+        <!-- FIM DO CONTEUDO PRINCIPAL -->
+    
+        <!-- FOOTER -->
+        <div class="footer-auxiliar"> </div>
+    
+        <footer class="footer-principal">
+    
+            <div class="footer-conteudo">
+            <div class="div-p">
+                <p class="p-footer"> Contato :</p>
+                <p class="p2-footer"> (34) 99718-0877 </p>
+            </div>
+            
+            <div class="div-traço"> </div>
+    
+            <div class="div-p">
+                <p class="p-footer"> Rede social :</p>
+                <p class="p2-footer"> @ cozinha-inteligente</p>
+            </div>
+            
+            <div class="div-traço"> </div>
+    
+            <div class="div-p">
+                <p class="p-footer"> Desenvolvedor :</p>
+                <p class="p2-footer"> Rafael Altemir </p>
+            </div>
+            
+            </div>
+    
+        </footer>
+        <!-- FIM DO FOOTER -->
+    
+        <!-- LINK COM JAVA SCRIPT -->
+        <script src="{{ url_for('static', filename='JS/receitas.js') }}"></script>
+        <script src="{{ url_for('static', filename='JS/global.js') }}"></script>
+    
+    </body>
+</html>

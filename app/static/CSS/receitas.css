@@ -1,0 +1,350 @@
+/* ESTILIZAÇAO GERAL */
+
+html, body {
+    height: auto;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #FFF8F0;
+    overflow-x: hidden;
+}
+
+.body-principal {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+    /* HEADER */
+
+    .header-principal {
+      position: relative;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      height: 9vh;
+      padding: 0 20px;
+      background-color: #FF7043;
+      z-index: 200;
+      box-shadow: 0 8px 12px rgba(0,0,0,0.15); 
+    }
+
+   #logo {
+        position: absolute;
+        left: 50.4%;
+        transform: translateX(-50%);
+        width: 210px;
+        height: 85px;
+        cursor: pointer;
+    }
+
+    .bar {
+        position: absolute;
+        right: 5.5%;
+        width: 50px;
+        height: 40px;
+        cursor: pointer;
+        background: none;
+        border: none;
+        outline: none;
+    }
+
+    .bar span {
+        position: absolute;
+        width: 45px;
+        height: 7px;
+        background: #FFF8F0;
+        border-radius: 100px;
+        left: 0;
+        transition: 0.3s ease;
+    }
+
+    .bar span.top {
+        top: 0;
+    }
+
+    .bar span.middle {
+        top: 17px;
+    }
+
+    .bar span.bottom {
+        bottom: 0;
+    }
+
+        /* Ativo */
+    .bar.active span.top {
+        transform: rotate(45deg);
+        transform-origin: top left;
+        width: 48px;
+        left: 5px;
+    }
+
+    .bar.active span.middle {
+        transform: translateX(-20px);
+        opacity: 0;
+    }
+
+    .bar.active span.bottom {
+        transform: rotate(-45deg);
+        transform-origin: top left;
+        width: 48px;
+        bottom: -1px;
+        box-shadow: 0 0 1px black;
+    }
+
+
+    /* CONTEUDO PRINCIPAL */
+
+    .conteudo-principal-receita{
+        position: relative;
+        left: 0.9%;
+        flex-direction: column;
+        align-items: center;
+        display: flex;
+        margin-top: 6vh; /* vh pois o margin nao da certo pois o header esta com position fixed*/
+        margin-bottom: 6vh;
+        width: 45%;
+        height: auto;
+        border-radius: 15px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        gap: 45px;
+    }
+
+    .conteudo-principal-receita h1{
+        font-family: 'Poppins', sans-serif;
+        color: black;
+        font-size: 38px;
+    }
+
+    .estrela-descriçao{
+        display: flex;
+        align-items: center; 
+        margin-top: -85px
+    }
+
+    .estrela-descriçao img{
+        width: 150px;
+    }
+
+    .estrela-descriçao span{
+        font-weight: bold;
+    }
+    
+    .estrela-descriçao p {
+        margin-left: 20px;
+        margin-top: 20px;
+    }
+
+    .video-container {
+        margin-top: -25px;
+        position: relative;
+        width: 55%;
+        height: 250px;
+        border-radius: 10px;
+        overflow: hidden;
+        cursor: pointer;
+        transition: transform 0.3s ease;
+    }
+
+    .receita {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        border-radius: 10px;
+    }
+
+    .overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.45); /* opacidade */
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border-radius: 10px;
+        transition: 0.3s ease;
+    }
+
+    .overlay i {
+        font-size: 60px;
+        color: #FFF8F0;
+    }
+
+    .video-container:hover {
+        transform: scale(1.05);
+    }
+
+    .conteudo-principal-receita h2{
+        font-family: 'Poppins', sans-serif;
+    }
+
+    .instruçoes {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        width: 75%;
+        margin-top: -20px;
+        padding: 10px;
+        gap: 20px;
+        box-sizing: border-box;
+    }
+
+    .instruçoes > div {
+        width: 48%;
+        box-sizing: border-box;
+        padding: 5px;
+    }
+
+    .instruçoes-p {
+        display: flex;
+        justify-content: flex-start;  
+        align-items: center; 
+        text-align: left;
+        padding-left: 10px;           
+        width: 40%;
+        height: 50px;
+    }
+
+    .instruçoes ol {
+        text-indent: 5px;
+    }
+
+    .instruçoes ul li::marker {
+        color: #FF7043;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    .instruçoes ol li::marker {
+        color: #FF7043;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    .traço{
+        margin-top: -55px;
+        width: 80%;
+        height: 3px;
+        background-color: #FF7043;
+    }
+
+    .traço2{
+        margin-bottom: -55px;
+        width: 80%;
+        height: 4px;
+        background-color: #FF7043;
+    }
+
+    body {
+        display: flex;
+        height: 100%;
+        width: 100%;
+        margin: 0;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    .secao-avaliacao {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        margin-top: 50px;
+        margin-bottom: 6vh;
+    }
+    
+    .secao-avaliacao h2 {
+        font-family: 'Poppins', sans-serif;
+        font-size: 1.5em;
+        color: black;
+        margin-top: 0;
+        margin-bottom: 10px;
+    }
+    
+    .container-estrelas {
+        font-size: 2em;
+        color: #D2B48C; /* Dourado claro para estrelas vazias */
+        margin-bottom: 10px;
+    }
+    
+    .container-estrelas i {
+        cursor: pointer;
+        margin-right: 5px;
+        transition: color 0.2s ease-in-out, transform 0.2s ease;
+    }
+    
+    .container-estrelas i:hover {
+        transform: scale(1.1);
+    }
+    
+    .container-estrelas i.preenchida,
+    .container-estrelas i.passando-mouse {
+        color: #ffde59; /* Dourado para estrelas preenchidas/hover */
+    }
+    
+    #texto-avaliacao {
+        font-size: 0.9em;
+        color: #6B4F4F;
+    }
+    
+    .valor-avaliacao {
+        font-weight: bold;
+    }
+
+    /* FIM DO CONTEUDO PRINCIPAL */
+
+    /* FOOTER */
+
+    .footer-principal {
+      display: flex;
+      border-top-left-radius: 6px;
+      border-top-right-radius: 6px;
+      position: relative;
+      bottom: 0;
+      left: 0.9%;
+      width: 45.5%;
+      height: 7%;
+      background-color: #FF7043;
+      justify-content: space-between;
+      box-shadow: 0 8px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .footer-conteudo{
+        position: relative;
+        width: 95%;
+        height: 100%;
+        display: flex;
+        justify-content: space-between;
+        left: 50%;
+        transform: translate(-50%);
+    }
+
+    .div-p{
+        width: 30%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center; /* Alinha horizontalmente */
+        align-items: center;     /* Alinha verticalmente */
+    }
+
+    .p-footer{
+        color: #FFF8F0;
+        font-weight: bold;
+    }
+
+    .p2-footer{
+        color: #ffab92;
+        margin-top: -10px;
+        cursor: pointer;
+        transition: color 0.3s ease
+    }
+
+    .p2-footer:hover{
+      color: #FFF8F0;
+    }
+
+    

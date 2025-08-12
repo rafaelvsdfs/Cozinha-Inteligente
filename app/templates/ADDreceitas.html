@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+    <!-- LINKS  -->
+    <head>
+        <title>Cozinha inteligente</title>
+        <link href="https://fonts.googleapis.com/css2?family=Dancing+Script&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700&display=swap" rel="stylesheet">
+        <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+        <link rel="stylesheet" href="{{ url_for('static', filename='CSS/ADDreceitas.css') }}">
+        <link rel="stylesheet" href="{{ url_for('static', filename='CSS/global.css') }}">
+    </head>
+    <!-- FIM DOS LINKS -->
+    
+    <!-- CORPO DO SITE -->
+    <body class="body-principal">
+    
+        <!-- HEADER -->
+        <header class="header-principal">
+    
+            <img src="{{ url_for('static', filename='assets/Logo.png')}}" alt="Logo" id="logo" onclick="window.location.href='index.html'">
+            <button class="bar" aria-label="Menu Toggle" id="informaçoes"> 
+                <span class="top"></span>
+                <span class="middle"></span>
+                <span class="bottom"></span>
+            </button>
+    
+        </header>
+        <!-- FIM DA HEADER -->
+    
+        <!-- SIDE BAR -->
+        <div class="sidebar" id="side-bar">
+            <div class="div-sidebar">
+
+                <!-- BUTTON DO USUARIO COM O NOME -->
+                <div class="div-usuario">
+                    <button class="usuario"> 
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="#FFF8F0" viewBox="0 0 24 24">
+                        <path d="M12 12c2.7 0 5-2.3 5-5s-2.3-5-5-5-5 2.3-5 5 2.3 5 5 5zm0 2c-3.3 0-10 1.7-10 5v3h20v-3c0-3.3-6.7-5-10-5z"/>
+                        </svg>
+                    </button>
+                    <p class="p-usuario">Usuário</p>
+                </div>
+                <!-- FIM DO BUTTON DO USUARIO COM O NOME -->
+
+                <!-- BUTTONS DO MENU -->
+                <button class="button-sidebar" onclick="window.location.href='index.html'"> Início </button>
+                <button class="button-sidebar"> Configurações </button>
+                <button class="button-sidebar" onclick="window.location.href='ADDreceitas.html'"> Adicionar receita</button>
+                <!-- FIM DO BUTTONS DO MENU -->
+                
+                <!-- LINK PARA SAIR DA CONTA -->
+                <p class="sair"> 
+                <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#FFF8F0" margin-top="20px" id="sair-icon">
+                    <path d="M200-120q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h280v80H200v560h280v80H200Zm440-160-55-58 102-102H360v-80h327L585-622l55-58 200 200-200 200Z"/>
+                </svg>   sair 
+                </p>
+                <!-- FIM DO LINK PARA SAIR DA CONTA -->
+            </div> 
+        </div> 
+        <!-- FIM DA SIDE BAR -->
+        
+        <!-- DIV QUE ORGANIZA TODO O CONTEUDO DO SITE  -->
+        <div class="conteudo-principal-receita">
+
+            <!-- TITULO PRINCIPAL  -->
+            <h1> Adicionar receita</h1>
+
+            <form class="formReceita" method="post" enctype="multipart/form-data">
+                <!-- INPUT ONDE COLOCA O TITULO -->
+                <div class="title-receita-div">
+                    <div class="label-div">
+                        <label class="label-input">Nome da Receita :</label>
+                    </div>
+                    <input type="text" class="title-input" name="title" />
+                </div>
+
+                <!-- DIV QUE CARREGA A IMAGEM -->
+                <div class="title-receita-div">
+                    <div class="label-div">
+                        <label class="label-input">Escolha uma imagem :</label>
+                    </div>
+                    <div id="preview">Clique para escolher uma imagem</div>
+                    <input type="file" id="fileInput" accept="image/*" name="imagem">
+                </div>
+
+                <!-- TEXTAREA ONDE COLOCA A DESCRIÇAO -->
+                <div class="title-receita-div">
+                    <div class="label-div">
+                        <label class="label-input">Escreva uma descrição dessa receita :</label>
+                    </div>
+                    <textarea rows="5" cols="50" wrap="soft" class="textarea" name="descricao"></textarea>
+                </div>
+
+                <!-- ESCOLHA TIPO RECEITA -->
+                <div class="custom-dropdown-container">
+                    <div class="custom-dropdown" id="recipeTypeDropdown">
+                        <div class="dropdown-selected" tabindex="0" role="button" aria-haspopup="listbox" aria-expanded="false">
+                            <span id="selectedValue">Tipo da receita</span>
+                            <svg class="dropdown-caret" viewBox="0 0 24 24">
+                                <path d="M7 10L12 15L17 10" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </div>
+                        <ul class="dropdown-options" role="listbox" aria-labelledby="selectedValue">
+                            <li data-value="cafe-da-manha" role="option" tabindex="-1">Café da manhã</li>
+                            <li data-value="almoco" role="option" tabindex="-1">Almoço</li>
+                            <li data-value="sobremesa" role="option" tabindex="-1">Sobremesa</li>
+                            <li data-value="janta" role="option" tabindex="-1">Janta</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- SUBTITULO 1 -->
+                <h2>Ingredientes :</h2>
+                <div class="traço"></div>
+
+                <!-- LISTA DE INGREDIENTES -->
+                <div class="recipe-card">
+                    <div class="ingredient-input-area">
+                        <input type="text" id="new-ingredient-text-1" placeholder="Adicionar novo ingrediente...">
+                        <button type="button" id="add-ingredient-btn-1">Adicionar</button>
+                    </div>
+                    <ul id="ingredient-list-1"></ul>
+                    <p id="empty-list-message-1" class="empty-list-message" style="display:none;">Sua lista está vazia!</p>
+                </div>
+
+                <!-- SUBTITULO 2 -->
+                <h2>Como fazer :</h2>
+                <div class="traço"></div>
+
+                <!-- LISTA DE COMO FAZER -->
+                <div class="recipe-card" id="recipe-card-2">
+                    <div class="ingredient-input-area">
+                        <input type="text" id="new-ingredient-text-2" placeholder="Adicionar novo passo...">
+                        <button type="button" id="add-ingredient-btn-2">Adicionar</button>
+                    </div>
+                    <ul id="ingredient-list-2"></ul>
+                    <p id="empty-list-message-2" class="empty-list-message" style="display: none;">Sua lista está vazia!</p>
+                </div>
+
+                <!-- CAMPOS ESCONDIDOS PARA ENVIAR VIA POST -->
+                <input type="hidden" name="tipo" id="tipoSelecionado">
+                <input type="hidden" name="ingredientes" id="ingredientesInput">
+                <input type="hidden" name="como_fazer" id="comoFazerInput">
+
+                <!-- BOTÃO DE ENVIAR -->
+                <button type="submit" class="button-adicionar" id="btnAdicionarReceita">Adicionar receita</button>
+            </form>
+         
+            <!-- FIM DA DIV QUE ORGANIZA TODO O CONTEUDO DO SITE -->
+
+        </div>
+        <!-- FIM DA DIV QUE ORGANIZA TODO O CONTEUDO DO SITE -->
+    
+        <!-- FOOTER -->
+        <footer class="footer-principal">
+    
+            <!-- ORGANIZA O CONTEUDO DENTRO DO FOOTER -->
+            <div class="footer-conteudo">
+                <div class="div-p">
+                    <p class="p-footer"> Contato :</p>
+                    <p class="p2-footer"> (34) 99718-0877 </p>
+                </div>
+                
+                <div class="div-traço"> </div>
+        
+                <div class="div-p">
+                    <p class="p-footer"> Rede social :</p>
+                    <p class="p2-footer"> @ cozinha-inteligente</p>
+                </div>
+                
+                <div class="div-traço"> </div>
+        
+                <div class="div-p">
+                    <p class="p-footer"> Desenvolvedor :</p>
+                    <p class="p2-footer"> Rafael Altemir </p>
+                </div>
+            </div>
+    
+        </footer>
+        <!-- FIM DO FOOTER -->
+    
+        <!-- LINK COM JAVA SCRIPT -->
+        <script src="{{ url_for('static', filename='JS/ADDreceitas.js') }}"></script>
+        <script src="{{ url_for('static', filename='JS/global.js') }}"></script>
+    
+    </body>
+    <!-- FIM DO CORPO DO SITE -->
+</html>

@@ -1,0 +1,234 @@
+/* ESTILIZAÇAO GERAL */
+
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #FFF8F0;
+    overflow-x: hidden;
+}
+
+.body-principal {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* HEADER */
+
+.header-principal {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  height: 9vh;
+  padding: 0 20px;
+  background-color: #FF7043;
+  box-shadow: 0 8px 12px rgba(0,0,0,0.15); 
+  z-index: 2;
+}
+
+#logo {
+  position: absolute;
+  left: 3%;
+  width: 210px;  /* Define a largura */
+  height: 85px;  /* Mantém a proporção */
+}
+
+#pesquisa {
+  position: absolute;
+  left: 50%;
+  width: 350px;
+  height: 35px;
+  border-radius: 10px;
+  border: 2px solid #765631; /* Borda verde ao focar */
+  box-shadow: 0 0 5px #765631; /* Sombra leve */
+  padding: 0 40px 0 50px; /* Espaço para a imagem */
+  color: #765631;
+  background-color: #FFF8F0;
+  background-image: url('../assets/lupa2.png'); /* Caminho da lupa */
+  background-repeat: no-repeat;
+  background-position: 10px center;
+  background-size: 25px 25px;
+  transform: translate(-50%);
+}
+
+#pesquisa:focus {
+  color: #765631;
+  outline: none; /* Remove o contorno padrão */
+  border: 2px solid #3da35d; /* Borda verde ao focar */
+  box-shadow: 0 0 5px #3da35d; /* Sombra leve */
+  caret-color: #3da35d; /* Muda a cor do cursor para verde */
+  background-image: url('../assets/lupa.png'); /* Caminho da lupa */
+  background-repeat: no-repeat;
+  background-position: 10px center;
+  background-size: 25px 25px;
+}
+
+.bar {
+  position: absolute;
+  right: 5.5%;
+  width: 50px;
+  height: 40px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  outline: none;
+}
+
+.bar span {
+  position: absolute;
+  width: 45px;
+  height: 7px;
+  background: #FFF8F0;
+  border-radius: 100px;
+  left: 0;
+  transition: 0.3s ease;
+}
+
+.bar span.top {
+  top: 0;
+}
+
+.bar span.middle {
+  top: 17px;
+}
+
+.bar span.bottom {
+  bottom: 0;
+}
+
+/* Ativo */
+.bar.active span.top {
+  transform: rotate(45deg);
+  transform-origin: top left;
+  width: 48px;
+  left: 5px;
+}
+
+.bar.active span.middle {
+  transform: translateX(-20px);
+  opacity: 0;
+}
+
+.bar.active span.bottom {
+  transform: rotate(-45deg);
+  transform-origin: top left;
+  width: 48px;
+  bottom: -1px;
+  box-shadow: 0 0 1px black;
+}
+
+/* CONTEUDO PRINCIPAL */
+
+.body-principal-conteudo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 700px;
+  height: 700px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;   /* alinha horizontalmente */
+  justify-content: center; /* alinha verticalmente */
+  gap: 25px; /* espaço entre os elementos */
+}
+
+#h1-conteudo{
+  position: absolute;
+  top: 12.5%;
+}
+
+.buttons-escolha{
+  color: #FFF8F0;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  height: 40px;
+  width: 200px;
+  background-color: #3da35d;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 8px 12px rgba(0,0,0,0.15); 
+  transition: transform 0.2s ease, box-shadow 0.3s ease;
+}
+
+.buttons-escolha:hover{
+  transform: translateY(-6px); 
+  box-shadow: 0 8px 12px rgba(0,0,0,0.3); 
+}
+
+.buttons-escolha:active {
+  transform: translateY(-6px) scale(1.1);
+}
+
+#decoracao1{
+  position: absolute;
+  top: 50%;
+  left: 10%;
+  width: 100px; 
+  height: 100px;
+}
+
+
+  /* FOOTER */
+
+.footer-principal {
+  display: flex;
+  border-top-left-radius: 6px;
+  border-top-right-radius: 6px;
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  width: 45%;
+  height: 7%;
+  background-color: #FF7043;
+  transform: translate(-50%);
+  justify-content: space-between;
+  box-shadow: 0 8px 12px rgba(0, 0, 0, 0.15);
+}
+
+.footer-conteudo{
+  position: relative;
+  width: 95%;
+  height: 100%;
+  display: flex;
+  justify-content: space-between;
+  left: 50%;
+  transform: translate(-50%);
+}
+
+.div-p{
+  width: 30%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center; 
+  align-items: center;    
+}
+
+.p-footer{
+  color: #FFF8F0;
+  font-weight: bold;
+}
+
+.p2-footer{
+  color: #ffab92;
+  margin-top: -10px;
+  cursor: pointer;
+  transition: color 0.3s ease
+}
+
+.p2-footer:hover{
+  color: #FFF8F0;
+}
+
+.div-traço{
+  margin-top: 15px;
+  height: 60%;
+  border-radius: 5px;
+  width: 2px;
+  background-color: #FFF8F0;
+}
